@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+<Layout title="Cookie Policy | 24x7 Bangalore RO Service" description="Cookie policy for roservicesupport.in water purifier service website.">
+  <Header />
+  <main class="container policy">
+    <h1>Cookie Policy</h1>
+    <p>Our website may use basic cookies and analytics tools to understand visitor traffic and improve user experience.</p>
+    <h2>What Cookies Do</h2>
+    <p>Cookies help remember basic preferences and measure page performance. They do not collect sensitive personal data unless submitted through a form.</p>
+    <h2>Managing Cookies</h2>
+    <p>You can disable cookies in your browser settings. Disabling cookies does not affect the ability to call or book a service.</p>
+  </main>
+  <Footer />
+</Layout>
+<style>
+  .policy { max-width: 820px; padding: 44px 16px; line-height: 1.8; color: var(--text-muted); }
+  .policy h1 { font-size: 1.9rem; color: var(--navy-900); margin-bottom: 14px; }
+  .policy h2 { font-size: 1.15rem; color: var(--navy-900); margin: 22px 0 8px; }
+</style>

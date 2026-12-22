@@ -1,0 +1,1 @@
+const n=document.getElementById("menuBtn"),s=document.getElementById("mobileMenu");n?.addEventListener("click",()=>s?.classList.toggle("open"));const t=document.querySelectorAll(".t-item");let e=0;t[0]?.classList.add("active");setInterval(()=>{t[e]?.classList.remove("active"),e=(e+1)%t.length,t[e]?.classList.add("active")},3e3);

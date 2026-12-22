@@ -1,0 +1,22 @@
+---
+import { SITE } from '../config';
+---
+<section class="gst-sec">
+  <div class="container">
+    <div class="gst-card">
+      <span class="eyebrow">GOVERNMENT OF INDIA REGISTERED ENTERPRISE</span>
+      <h2>Udyam Registered Water Purifier Service Center</h2>
+      <p>24x7 Bangalore RO Service is officially registered with Udyam: <strong>{SITE.udyam}</strong></p>
+      <a href={`tel:${SITE.phone}`} class="gst-btn">Call Now: {SITE.phoneDisplay}</a>
+    </div>
+  </div>
+</section>
+<style>
+  .gst-sec { background: #1E40AF; padding: 36px 0; }
+  .gst-card { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.22); border-radius: 20px; padding: 32px 20px; text-align: center; }
+  .eyebrow { color: #F5C542; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.8px; display: block; }
+  .gst-card h2 { color: #fff; font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 800; margin: 12px 0; line-height: 1.25; }
+  .gst-card p { color: #E2EEFF; font-size: 0.95rem; margin-bottom: 22px; line-height: 1.6; }
+  .gst-card strong { color: #F5C542; }
+  .gst-btn { display: inline-block; background: #fff; color: #1E3A8A; font-weight: 800; padding: 14px 32px; border-radius: 999px; }
+</style>

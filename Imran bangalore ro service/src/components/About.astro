@@ -1,0 +1,54 @@
+---
+import { SITE } from '../config';
+---
+<section class="section-pad">
+  <div class="container">
+    <div class="card about-card">
+      <div class="about-top">
+        <h2>About Our Water Purifier Service</h2>
+        <div class="about-badge">
+          <strong>24x7 Bangalore RO Service</strong>
+          <span>RO PURIFIER EXPERTS</span>
+        </div>
+      </div>
+      <p class="sub">Reliable & Fast Doorstep Care — Specialized RO Repair & Maintenance</p>
+      <p class="body-text">Ensure your family gets safe, crystal-clear drinking water every single day. Our experienced technicians handle RO, UV, UF, and mineral water purifiers across Bangalore — from leakage and pump faults to clogged membranes and TDS imbalance. We offer quick doorstep visits, genuine compatible spare parts, complete filter replacement, and pre-visit estimates so you always know the cost upfront.</p>
+      <div class="about-bottom">
+        <strong>Doorstep Arrival:</strong>
+        <span>60–90 mins</span>
+      </div>
+    </div>
+    <div class="trust-grid">
+      <div class="card trust-card">
+        <span>🏅</span>
+        <div>
+          <strong>Udyam Registered</strong>
+          <p>{SITE.udyam}</p>
+        </div>
+      </div>
+      <div class="card trust-card">
+        <span>🕒</span>
+        <div>
+          <strong>Doorstep Arrival</strong>
+          <p>60–90 Mins Bangalore</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .about-card { padding: 24px 18px; }
+  .about-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .about-top h2 { font-size: 1.45rem; font-weight: 800; color: var(--navy-900); line-height: 1.2; }
+  .about-badge { background: var(--navy-900); color: #fff; padding: 10px 14px; border-radius: 12px; text-align: center; flex-shrink: 0; }
+  .about-badge strong { display: block; font-size: 0.8rem; }
+  .about-badge span { font-size: 0.58rem; color: var(--aqua-400); font-weight: 700; letter-spacing: 0.3px; }
+  .sub { margin: 14px 0 10px; font-size: 0.96rem; color: var(--text-muted); font-weight: 600; line-height: 1.5; }
+  .body-text { font-size: 0.94rem; color: var(--text-muted); line-height: 1.7; }
+  .about-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-soft); margin-top: 18px; padding-top: 14px; font-size: 0.96rem; }
+  .about-bottom span { color: var(--aqua-500); font-weight: 800; }
+  .trust-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+  .trust-card { padding: 14px; display: flex; align-items: center; gap: 10px; }
+  .trust-card strong { font-size: 0.84rem; color: var(--navy-900); display: block; }
+  .trust-card p { font-size: 0.75rem; color: var(--text-muted); word-break: break-all; }
+</style>

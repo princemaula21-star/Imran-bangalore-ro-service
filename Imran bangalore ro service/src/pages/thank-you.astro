@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../config';
+---
+<Layout
+  title="Booking Confirmed | 24x7 Bangalore RO Service"
+  description="Your water purifier service booking is confirmed. Our technician will call you shortly."
+>
+  <Header />
+  <main class="thank-wrap">
+    <div class="container" style="max-width:620px;">
+      <div class="card thank-card">
+        <div class="tick-circle">✓</div>
+        <h1>Booking Confirmed!</h1>
+        <p class="sub">Thank you! Our technician will call you shortly to confirm the visit time.</p>
+
+        <div class="booking-id-box">
+          <span>Your Booking ID</span>
+          <strong id="bookingId">#RO000000</strong>
+        </div>
+
+        <div class="details-box">
+          <div class="d-row"><span>Name</span><strong id="cName">—</strong></div>
+          <div class="d-row"><span>Mobile</span><strong id="cPhone">—</strong></div>
+          <div class="d-row"><span>Pincode</span><strong id="cPincode">—</strong></div>
+          <div class="d-row"><span>Brand</span><strong id="cBrand">—</strong></div>
+          <div class="d-row"><span>Service</span><strong id="cService">—</strong></div>
+          <div class="d-row"><span>Address</span><strong id="cAddress">—</strong></div>
+        </div>
+
+        <div class="cta-row">
+          <a href={`tel:${SITE.phone}`} class="btn-primary">📞 Call Us: {SITE.phoneDisplay}</a>
+          <a href="/" class="btn-outline">← Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .thank-wrap { padding: 40px 0 60px; min-height: 60vh; display: flex; align-items: center; }
+  .thank-card { padding: 28px 20px; text-align: center; }
+  .tick-circle { width: 64px; height: 64px; border-radius: 50%; background: #ECFDF5; color: #16A34A; font-size: 2rem; font-weight: 800; display: grid; place-items: center; margin: 0 auto 14px; }
+  .thank-card h1 { font-size: 1.65rem; font-weight: 800; color: var(--navy-900); }
+  .sub { font-size: 0.94rem; color: var(--text-muted); margin: 8px auto 18px; max-width: 420px; line-height: 1.5; }
+
+  .booking-id-box { background: #EFF6FF; border: 1.5px dashed #2563EB; border-radius: 14px; padding: 14px; margin-bottom: 18px; }
+  .booking-id-box span { display: block; font-size: 0.78rem; font-weight: 700; color: #64748B; letter-spacing: 0.5px; text-transform: uppercase; }
+  .booking-id-box strong { font-size: 1.45rem; font-weight: 800; color: #1E40AF; letter-spacing: 1px; }
+
+  .details-box { text-align: left; border: 1px solid var(--border-soft); border-radius: 14px; padding: 14px 16px; margin-bottom: 20px; background: #F8FAFC; }
+  .d-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #E2E8F0; font-size: 0.9rem; }
+  .d-row:last-child { border-bottom: none; }
+  .d-row span { color: var(--text-muted); font-weight: 600; flex-shrink: 0; }
+  .d-row strong { color: var(--navy-900); text-align: right; word-break: break-word; }
+
+  .cta-row { display: flex; flex-direction: column; gap: 10px; }
+  .btn-outline { display: inline-flex; justify-content: center; padding: 12px 20px; border-radius: 999px; border: 1.5px solid var(--border-soft); font-weight: 700; color: var(--navy-900); font-size: 0.9rem; }
+  @media (min-width: 600px) { .cta-row { flex-direction: row; justify-content: center; } }
+</style>
+
+<script>
+  const data = JSON.parse(sessionStorage.getItem('roBooking') || '{}');
+  const set = (id: string, val: string | undefined) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val || '—';
+  };
+  set('bookingId', data.bookingId);
+  set('cName', data.name);
+  set('cPhone', data.phone);
+  set('cPincode', data.pincode);
+  set('cBrand', data.brand);
+  set('cService', data.service);
+  set('cAddress', data.address);
+</script>

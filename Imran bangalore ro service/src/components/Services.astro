@@ -1,0 +1,27 @@
+---
+const services = [
+  { icon: '⚙️', title: 'RO Purifier Repair', desc: 'Quick diagnosis & doorstep repair' },
+  { icon: '💧', title: 'RO Deep Service', desc: 'Complete cleaning & TDS check' },
+  { icon: '🧰', title: 'Filter & Spare Parts', desc: 'Genuine compatible spares' },
+  { icon: '📋', title: 'AMC Plans', desc: 'Hassle-free yearly care' }
+];
+---
+<section class="section-pad">
+  <div class="container grid-2">
+    {services.map(s => (
+      <div class="card s-card">
+        <div class="s-icon">{s.icon}</div>
+        <h3>{s.title}</h3>
+        <p>{s.desc}</p>
+      </div>
+    ))}
+  </div>
+</section>
+<style>
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (min-width: 768px) { .grid-2 { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+  .s-card { padding: 20px 16px; }
+  .s-icon { width: 46px; height: 46px; border-radius: 50%; background: var(--aqua-100); display: grid; place-items: center; font-size: 1.3rem; margin-bottom: 12px; }
+  .s-card h3 { font-size: 1.02rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+  .s-card p { font-size: 0.86rem; color: var(--text-muted); }
+</style>

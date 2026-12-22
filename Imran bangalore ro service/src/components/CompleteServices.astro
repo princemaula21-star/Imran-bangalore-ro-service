@@ -1,0 +1,32 @@
+---
+const cards = [
+  { title: 'RO Water Purifier Repair & Service', desc: 'Complete troubleshooting and repair for RO membrane, booster pump, UV lamp, TDS controller, and leakage issues.' },
+  { title: 'UV & UF Water Purifier Repair', desc: 'Expert care for UV lamp failure, UF membrane clogging, low water flow, and faulty indicator problems.' },
+  { title: 'RO Installation & Uninstallation', desc: 'Professional wall-mount & under-sink installation, inlet/outlet plumbing connection, and complete demo.' },
+  { title: 'Filter & Membrane Replacement', desc: 'Genuine compatible sediment, carbon, RO/UF membrane, and UV lamp replacement with TDS level check.' }
+];
+---
+<section class="section-pad">
+  <div class="container" style="max-width:720px;">
+    <h2 class="section-title">Complete RO Water Purifier Services in Bangalore</h2>
+    <p class="section-sub">All installation, repair, filter replacement, and AMC solutions carried out with 100% genuine compatible spares.</p>
+    <div class="stack">
+      {cards.map(c => (
+        <div class="card stack-card">
+          <div class="tool-icon">🔧</div>
+          <h3>{c.title}</h3>
+          <p>{c.desc}</p>
+          <a href="#book" class="book-link">Book Service ›</a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .stack-card { padding: 20px 18px; }
+  .tool-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--aqua-100); display: grid; place-items: center; font-size: 1.2rem; margin-bottom: 12px; }
+  .stack-card h3 { font-size: 1.1rem; font-weight: 800; color: var(--navy-900); margin-bottom: 8px; }
+  .stack-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 12px; }
+  .book-link { font-size: 0.9rem; font-weight: 800; color: var(--aqua-500); }
+</style>

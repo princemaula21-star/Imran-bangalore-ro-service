@@ -1,0 +1,44 @@
+---
+const reviews = [
+  {
+    text: "Our kitchen RO purifier stopped giving water and TDS was very high. The technician arrived same day, replaced the clogged membrane and filters with genuine spares. Prompt visit, transparent pricing, and zero follow-up issues."
+  },
+  {
+    text: "Booked doorstep service in Whitefield for leakage from the filter bowl. The technician came within an hour, fixed the tubing and pump pressure quickly, and explained the AMC plan clearly."
+  },
+  {
+    text: "Very polite and skilled team. They installed our new UV+RO purifier neatly, checked TDS before and after, and cleaned the kitchen area completely after finishing."
+  }
+];
+---
+<section class="section-pad">
+  <div class="container" style="max-width:720px;">
+    <div style="text-align:center;font-size:1.2rem;letter-spacing:2px;margin-bottom:8px;">⭐⭐⭐⭐⭐</div>
+    <h2 class="section-title">Verified Customer Feedback in Bangalore</h2>
+    <p class="section-sub">Real reviews from Bangalore residents who booked doorstep RO water purifier repairs, filter replacement, and installation service.</p>
+    <div class="card review-card" id="reviewCard">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p id="reviewText">"{reviews[0].text}"</p>
+    </div>
+    <div class="nav-btns">
+      <button id="prevBtn" aria-label="Previous Review">‹</button>
+      <button id="nextBtn" aria-label="Next Review">›</button>
+    </div>
+  </div>
+</section>
+<style>
+  .review-card { padding: 22px 18px; margin-top: 10px; }
+  .stars { font-size: 1rem; margin-bottom: 12px; }
+  .review-card p { font-size: 0.96rem; font-style: italic; color: var(--navy-800); line-height: 1.7; }
+  .nav-btns { display: flex; justify-content: center; gap: 12px; margin-top: 18px; }
+  .nav-btns button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border-soft); background: #fff; font-size: 1.3rem; color: var(--navy-900); cursor: pointer; }
+</style>
+<script define:vars={{ reviews }}>
+  let idx = 0;
+  const txt = document.getElementById('reviewText');
+  const next = document.getElementById('nextBtn');
+  const prev = document.getElementById('prevBtn');
+  const render = () => { if (txt) txt.textContent = `"${reviews[idx].text}"`; };
+  next?.addEventListener('click', () => { idx = (idx + 1) % reviews.length; render(); });
+  prev?.addEventListener('click', () => { idx = (idx - 1 + reviews.length) % reviews.length; render(); });
+</script>

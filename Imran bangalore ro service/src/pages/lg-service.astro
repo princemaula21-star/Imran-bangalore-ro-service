@@ -1,0 +1,419 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Form from '../components/Form.astro';
+import Footer from '../components/Footer.astro';
+import FloatingCTAs from '../components/FloatingCTAs.astro';
+import { SITE } from '../config';
+
+const brand = 'LG';
+const theme = 'lg';
+
+const services = [
+  { icon: '⚙️', title: 'LG Repair', desc: 'Quick diagnosis & doorstep repair' },
+  { icon: '💧', title: 'LG Deep Service', desc: 'Complete cleaning & TDS check' },
+  { icon: '🧰', title: 'LG Filter & Spares', desc: 'Genuine compatible spares' },
+  { icon: '📋', title: 'LG AMC Plans', desc: 'Hassle-free yearly care' }
+];
+
+const issues = [
+  'LG purifier not turning on, dead display, or power failure',
+  'Error codes & continuous beeping in LG purifier',
+  'Water leaking from filter bowl or tubing connections',
+  'Low water flow, slow purification, or tank not filling',
+  'High TDS, bad taste, or smell in filtered drinking water',
+  'Booster pump noisy, weak pressure, or UV lamp failure'
+];
+
+const cards = [
+  { title: 'LG RO Water Purifier Repair & Service', desc: 'Complete troubleshooting and repair for RO membrane, booster pump, UV lamp, TDS controller, and leakage issues.' },
+  { title: 'LG UV & UF Water Purifier Repair', desc: 'Expert care for UV lamp failure, UF membrane clogging, low water flow, and faulty indicator problems.' },
+  { title: 'LG RO Installation & Uninstallation', desc: 'Professional wall-mount & under-sink installation, inlet/outlet plumbing connection, and complete demo.' },
+  { title: 'LG Filter & Membrane Replacement', desc: 'Genuine compatible sediment, carbon, RO/UF membrane, and UV lamp replacement with TDS level check.' }
+];
+
+const whyPoints = [
+  { title: 'Specialized LG Technicians', desc: 'Trained on LG RO, UV, UF & mineral purifier systems across Bangalore.' },
+  { title: '60–90 Minute Doorstep Response', desc: 'Rapid technician arrival across Bangalore — Whitefield, Electronic City, HSR, Indiranagar & more.' },
+  { title: 'Genuine Compatible Spare Parts', desc: 'OEM-grade RO membranes, booster pumps, UV lamps & filter bowls with proper invoice.' },
+  { title: 'Transparent Fixed Pricing — No Hidden Charges', desc: 'Clear estimate before work starts with complete part cost upfront.' },
+  { title: '90-Day Service Warranty on Repairs', desc: 'Reliable post-service support and peace of mind on every doorstep visit.' }
+];
+
+const reviews = [
+  { text: "Our LG purifier stopped giving water and TDS was very high. The technician arrived same day, replaced the clogged membrane and filters with genuine spares. Prompt visit and transparent pricing." },
+  { text: "Booked doorstep service in Whitefield for leakage from the LG filter bowl. The technician came within an hour and fixed the tubing and pump pressure quickly." },
+  { text: "Very polite and skilled team. They serviced our LG purifier neatly, checked TDS before and after, and cleaned the kitchen area completely." }
+];
+
+const faqs = [
+  { q: "Do you provide doorstep LG repair in Bangalore within 60–90 minutes?", a: "Yes. Our technicians are placed across Bangalore (Whitefield, Koramangala, HSR, Indiranagar, Electronic City, etc.) to reach your doorstep in 60–90 minutes." },
+  { q: "Which LG models do you service?", a: "We service all major LG RO, UV, UF and mineral water purifier models as an independent multi-brand service provider." },
+  { q: "What is the visit/checking charge, and are there any hidden costs?", a: "We provide a clear estimate before starting any repair. Visit/checking charges and spare part costs are explained upfront with no hidden fees." },
+  { q: "Do you use genuine spare parts and offer warranty?", a: "Yes, we use genuine compatible spares and provide a 90-day service warranty on repairs. Part warranty depends on the manufacturer." },
+  { q: "How often should LG filters and membrane be replaced?", a: "Sediment and carbon filters are typically replaced every 6–9 months, while the RO membrane usually lasts 18–24 months depending on your water TDS and usage." }
+];
+---
+<Layout
+  title={`${brand} Water Purifier Repair & Service in Bangalore | 24x7 Bangalore RO Service`}
+  description={`Doorstep ${brand} water purifier repair, filter replacement, installation & AMC in Bangalore. 60–90 min visit, 90-day service warranty. Call ${SITE.phoneDisplay}.`}
+>
+  <div class={`brand-theme theme-${theme}`}>
+    <Header />
+
+    <main>
+      <section class="brand-hero">
+        <div class="container">
+          <h1><span>{brand}</span> Water Purifier Repair & Service in Bangalore</h1>
+          <p>Doorstep {brand} RO, UV & UF purifier repair, filter replacement & AMC within 60–90 minutes.</p>
+          <div class="brand-img-wrap">
+            <!-- Apni LG photo ka exact filename yahan match karo -->
+            <img src="/images/lg-hero.jpg" alt={`${brand} Water Purifier Technician Doorstep Service in Bangalore`} />
+          </div>
+        </div>
+      </section>
+
+      <!-- Pink Wave + Overlapping Form Card -->
+      <div class="form-overlap-wrap">
+        <Form brand="LG" />
+      </div>
+
+      <!-- Showcase Box -->
+      <section class="section-pad">
+        <div class="container" style="max-width:720px;">
+          <div class="brands-box card">
+            <h2 class="section-title" style="font-size:1.45rem;">24x7 Bangalore RO Service</h2>
+            <div class="pill">LG Repair Experts</div>
+            <img src="/images/lg-lineup.jpg" alt="LG Water Purifiers Serviced in Bangalore" class="lineup-img" />
+            <div class="green-pill">We Service All LG Models</div>
+          </div>
+
+          <a href="#book" class="card cta-strip">
+            <div class="cta-icon">💧</div>
+            <div class="cta-text">
+              <strong>Pure Water for a Healthier Tomorrow</strong>
+              <p>Book your LG water purifier service today and ensure safe, pure drinking water for your family.</p>
+            </div>
+            <span class="arrow">›</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section-pad">
+        <div class="container">
+          <h2 class="section-title">Our {brand} Water Purifier Services</h2>
+          <div class="grid-2">
+            {services.map(s => (
+              <div class="card s-card">
+                <div class="s-icon">{s.icon}</div>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad">
+        <div class="container" style="max-width:720px;">
+          <div class="card about-card">
+            <div class="about-top">
+              <h2>About Our {brand} Service</h2>
+              <div class="about-badge">
+                <strong>24x7 Bangalore RO Service</strong>
+                <span>{brand.toUpperCase()} EXPERTS</span>
+              </div>
+            </div>
+            <p class="sub">Reliable & Fast Doorstep Care — Specialized {brand} Repair & Maintenance</p>
+            <p class="body-text">Ensure your family gets safe, crystal-clear drinking water every single day. Our experienced technicians handle {brand} RO, UV, UF and mineral water purifiers across Bangalore — from leakage and pump faults to clogged membranes and TDS imbalance. We offer quick doorstep visits, genuine compatible spare parts, complete filter replacement, and pre-visit estimates.</p>
+            <div class="about-bottom">
+              <strong>Doorstep Arrival:</strong>
+              <span>60–90 mins</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad" id="issues">
+        <div class="container" style="max-width:720px;">
+          <h2 class="section-title">Common {brand} Purifier Issues We Fix</h2>
+          <p class="section-sub">Is your {brand} purifier giving low flow, unusual noise, error beeps, or bad taste? Our doorstep technicians carry diagnostic tools and compatible spares.</p>
+          <div style="text-align:center;margin-bottom:24px;">
+            <a href={`tel:${SITE.phone}`} class="btn-primary">📞 Call Technician Now</a>
+          </div>
+          <div class="issue-list">
+            {issues.map(item => (
+              <div class="card issue-card">
+                <div class="warn">!</div>
+                <div>
+                  <strong>{item}</strong>
+                  <p>✓ Fixed in 45–60 mins</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad">
+        <div class="container" style="max-width:720px;">
+          <h2 class="section-title">Complete {brand} Water Purifier Services in Bangalore</h2>
+          <p class="section-sub">All installation, repair, filter replacement, and AMC solutions carried out with 100% genuine compatible spares.</p>
+          <div class="stack">
+            {cards.map(c => (
+              <div class="card stack-card">
+                <div class="tool-icon">🔧</div>
+                <h3>{c.title}</h3>
+                <p>{c.desc}</p>
+                <a href="#book" class="book-link">Book Service ›</a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad">
+        <div class="container" style="max-width:720px;">
+          <h2 class="section-title">Why Choose 24x7 Bangalore RO Service for {brand}?</h2>
+          <p class="section-sub">Experienced doorstep {brand} water purifier repair, installation & maintenance serving Bangalore homes.</p>
+          <div class="why-list">
+            {whyPoints.map(p => (
+              <div class="card why-card">
+                <div class="tick">✓</div>
+                <div>
+                  <strong>{p.title}</strong>
+                  <p>{p.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad">
+        <div class="container" style="max-width:720px;">
+          <div style="text-align:center;font-size:1.2rem;letter-spacing:2px;margin-bottom:8px;">⭐⭐⭐⭐⭐</div>
+          <h2 class="section-title">Verified Customer Feedback for {brand} in Bangalore</h2>
+          <p class="section-sub">Real reviews from Bangalore residents who booked doorstep {brand} water purifier repairs, filter replacement, and installation service.</p>
+          <div class="card review-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"{reviews[0].text}"</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad" id="faq">
+        <div class="container" style="max-width:720px;">
+          <h2 class="section-title">{brand} Water Purifier Service FAQs</h2>
+          <p class="section-sub">Frequently asked questions regarding doorstep repair visits, warranties, spare parts, AMC, and pricing in Bangalore.</p>
+          <div class="faq-list">
+            {faqs.map((f, i) => (
+              <details class="card faq-item" open={i === 0}>
+                <summary>{f.q} <span>⌄</span></summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+    <FloatingCTAs />
+  </div>
+</Layout>
+
+<style>
+  /* LG Theme — Burgundy/Crimson + Soft Blush Pink Waves (Screenshot Match) */
+  .theme-lg {
+    --accent: #A80045;
+    --accent-light: #FFF0F5;
+    --accent-dark: #7D0033;
+    background-color: #FFF5F8;
+  }
+
+  .theme-lg main {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  /* HERO SECTION — Soft Pink White + Side Pink Curves */
+  .brand-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 5% 52%, #F9C6DA 0%, #F9C6DA 18%, transparent 18.5%),
+      radial-gradient(circle at 95% 62%, #F5A9C8 0%, #F5A9C8 20%, transparent 20.5%),
+      linear-gradient(180deg, #FFF7FA 0%, #FFF0F5 55%, #FCE3ED 100%);
+    padding: 12px 0 14px;
+    text-align: center;
+  }
+
+  /* Left Soft Pink Curve */
+  .brand-hero::before {
+    content: "";
+    position: absolute;
+    top: 125px;
+    left: -95px;
+    width: 190px;
+    height: 190px;
+    background: #FAD0E0;
+    border-radius: 50%;
+    opacity: 0.75;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Right Deeper Pink Wave */
+  .brand-hero::after {
+    content: "";
+    position: absolute;
+    top: 150px;
+    right: -85px;
+    width: 200px;
+    height: 240px;
+    background: linear-gradient(160deg, #FCE0EC 0%, #F4A6C6 55%, #E5669D 100%);
+    border-radius: 50%;
+    transform: rotate(-15deg);
+    opacity: 0.82;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .brand-hero .container {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    padding: 0 12px;
+  }
+
+  .brand-hero h1 {
+    font-size: clamp(1.55rem, 5.3vw, 2.3rem);
+    font-weight: 800;
+    color: #111827;
+    line-height: 1.18;
+    max-width: 740px;
+    margin: 0 auto 8px;
+  }
+
+  .brand-hero h1 span {
+    color: #A80045; /* LG Burgundy */
+  }
+
+  .brand-hero p {
+    font-size: 0.92rem;
+    color: #374151;
+    max-width: 590px;
+    margin: 0 auto 14px;
+    line-height: 1.48;
+  }
+
+  /* White Rounded Card Frame for Technician Image */
+  .brand-img-wrap {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #FFFFFF;
+    border: 1px solid rgba(168, 0, 69, 0.10);
+    box-shadow: 0 10px 26px rgba(125, 0, 51, 0.12);
+    margin: 0 auto;
+  }
+
+  .brand-img-wrap img {
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  @media (min-width: 768px) {
+    .brand-img-wrap img { height: 390px; }
+  }
+
+  /* PINK RIBBON WAVE + OVERLAPPING FORM WRAP */
+  .form-overlap-wrap {
+    position: relative;
+    z-index: 5;
+    margin-top: 8px;
+    padding: 28px 10px 22px;
+    background: linear-gradient(180deg, transparent 0%, #F9DCE8 35%, #FFF5F8 100%);
+  }
+
+  /* Magenta/Burgundy Wave Swoosh behind Form top-right */
+  .form-overlap-wrap::before {
+    content: "";
+    position: absolute;
+    top: -18px;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 64' preserveAspectRatio='none'%3E%3Cpath d='M0 44 C90 22 190 8 290 24 C345 33 380 46 400 54 L400 64 L0 64 Z' fill='%23F7B8D2'/%3E%3Cpath d='M120 54 C210 28 315 14 400 28 L400 64 L120 64 Z' fill='%23D92B78' opacity='0.85'/%3E%3Cpath d='M210 60 C290 40 355 34 400 42 L400 64 L210 64 Z' fill='%23A80045' opacity='0.9'/%3E%3C/svg%3E") no-repeat center top / 100% 100%;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .form-overlap-wrap > * {
+    margin-top: 0 !important;
+  }
+
+  /* Rest of Page Cards & Elements */
+  .brands-box { padding: 24px 16px; text-align: center; border: 2px solid var(--accent-dark); background: #fff; }
+  .pill { display: inline-block; background: var(--accent-dark); color: #fff; font-size: 0.8rem; font-weight: 700; padding: 6px 16px; border-radius: 999px; margin: 8px 0 18px; }
+  .lineup-img { width: 100%; border-radius: 14px; background: var(--accent-light); min-height: 160px; object-fit: cover; margin-bottom: 18px; }
+  .green-pill { display: inline-block; background: #A80045; color: #fff; font-size: 0.92rem; font-weight: 800; padding: 10px 22px; border-radius: 10px; }
+  .cta-strip { display: flex; align-items: center; gap: 14px; padding: 18px 16px; margin-top: 18px; background: #fff; }
+  .cta-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--accent-dark); color: #fff; display: grid; place-items: center; font-size: 1.4rem; flex-shrink: 0; }
+  .cta-text strong { font-size: 0.98rem; color: var(--navy-900); display: block; }
+  .cta-text p { font-size: 0.84rem; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
+  .arrow { font-size: 1.8rem; color: #A80045; font-weight: 700; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (min-width: 768px) { .grid-2 { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+  .s-card { padding: 20px 16px; background: #fff; }
+  .s-icon { width: 46px; height: 46px; border-radius: 50%; background: var(--accent-light); display: grid; place-items: center; font-size: 1.3rem; margin-bottom: 12px; }
+  .s-card h3 { font-size: 1.02rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+  .s-card p { font-size: 0.86rem; color: var(--text-muted); }
+
+  .about-card { padding: 24px 18px; background: #fff; }
+  .about-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .about-top h2 { font-size: 1.45rem; font-weight: 800; color: var(--navy-900); line-height: 1.2; }
+  .about-badge { background: var(--accent-dark); color: #fff; padding: 10px 14px; border-radius: 12px; text-align: center; flex-shrink: 0; }
+  .about-badge strong { display: block; font-size: 0.78rem; }
+  .about-badge span { font-size: 0.56rem; color: #FBCFE2; font-weight: 700; letter-spacing: 0.3px; }
+  .sub { margin: 14px 0 10px; font-size: 0.96rem; color: var(--text-muted); font-weight: 600; line-height: 1.5; }
+  .body-text { font-size: 0.94rem; color: var(--text-muted); line-height: 1.7; }
+  .about-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-soft); margin-top: 18px; padding-top: 14px; font-size: 0.96rem; }
+  .about-bottom span { color: #A80045; font-weight: 800; }
+
+  .issue-list { display: flex; flex-direction: column; gap: 12px; }
+  .issue-card { padding: 16px; display: flex; gap: 14px; align-items: flex-start; background: #fff; }
+  .warn { width: 36px; height: 36px; border-radius: 50%; background: #FEE2E2; color: #DC2626; display: grid; place-items: center; font-weight: 800; flex-shrink: 0; }
+  .issue-card strong { font-size: 0.96rem; color: var(--navy-900); line-height: 1.4; display: block; }
+  .issue-card p { color: #A80045; font-weight: 700; font-size: 0.86rem; margin-top: 6px; }
+
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .stack-card { padding: 20px 18px; background: #fff; }
+  .tool-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--accent-light); display: grid; place-items: center; font-size: 1.2rem; margin-bottom: 12px; }
+  .stack-card h3 { font-size: 1.1rem; font-weight: 800; color: var(--navy-900); margin-bottom: 8px; }
+  .stack-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 12px; }
+  .book-link { font-size: 0.9rem; font-weight: 800; color: #A80045; }
+
+  .why-list { display: flex; flex-direction: column; gap: 12px; }
+  .why-card { padding: 16px; display: flex; gap: 14px; align-items: flex-start; background: #fff; }
+  .tick { width: 32px; height: 32px; border-radius: 8px; background: var(--accent-light); color: #A80045; display: grid; place-items: center; font-weight: 800; flex-shrink: 0; }
+  .why-card strong { font-size: 0.98rem; color: var(--navy-900); display: block; }
+  .why-card p { font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; line-height: 1.5; }
+
+  .review-card { padding: 22px 18px; margin-top: 10px; background: #fff; }
+  .stars { font-size: 1rem; margin-bottom: 12px; }
+  .review-card p { font-size: 0.96rem; font-style: italic; color: var(--navy-800); line-height: 1.7; }
+
+  .faq-list { display: flex; flex-direction: column; gap: 12px; }
+  .faq-item { padding: 16px; background: #fff; }
+  .faq-item summary { font-weight: 800; font-size: 0.95rem; color: var(--navy-900); cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item p { margin-top: 12px; font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; border-top: 1px solid var(--border-soft); padding-top: 12px; }
+</style>

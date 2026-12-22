@@ -1,0 +1,72 @@
+---
+import { SITE } from '../config';
+---
+<footer class="footer">
+  <div class="container">
+    <div class="f-brand">
+      <div class="f-badge">RO</div>
+      <div>
+        <strong>{SITE.name}</strong>
+        <span>{SITE.tagline}</span>
+      </div>
+    </div>
+    <p class="f-desc">Bangalore's trusted multi-brand RO water purifier repair, filter/membrane replacement, installation, and AMC service center. Quick 60–90 minute doorstep technician visits.</p>
+    <div class="f-highlights">
+      <div>🕒 {SITE.hours}</div>
+      <div>🛡️ {SITE.warranty}</div>
+    </div>
+
+    <hr />
+
+    <h4>LEGAL & POLICIES</h4>
+    <ul class="f-links">
+      <li><a href="/privacy-policy">› Privacy Policy</a></li>
+      <li><a href="/terms-and-conditions">› Terms and Conditions</a></li>
+      <li><a href="/refund-policy">› Cancellation & Refund Policy</a></li>
+      <li><a href="/cookies">› Cookie Policy</a></li>
+      <li><a href="/disclaimer">› Disclaimer & Brand Notice</a></li>
+    </ul>
+
+    <hr />
+
+    <h4>BANGALORE SUPPORT & SERVICE</h4>
+    <p class="f-contact">📍 {SITE.city}</p>
+    <p class="f-contact">📞 <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></p>
+
+    <hr />
+
+    <h4>SERVICE LOCALITIES IN BANGALORE:</h4>
+    <div class="loc-tags">
+      {SITE.localities.map(loc => <span>{loc}</span>)}
+    </div>
+
+    <hr />
+
+    <p class="f-disclaimer"><strong>Disclaimer:</strong> 24x7 Bangalore RO Service is an independent multi-brand water purifier repair and maintenance service provider in Bangalore. We are not an authorized dealer, franchise, or official service partner of any water purifier brand. All brand names and trademarks mentioned on this website are used strictly for identification and compatibility purposes only.</p>
+
+    <div class="f-udyam">
+      Registered Udyam Enterprise: <strong>{SITE.udyam}</strong> • Bangalore, Karnataka
+    </div>
+    <p class="f-copy">© {new Date().getFullYear()} 24x7 Bangalore RO Service. All rights reserved.</p>
+  </div>
+</footer>
+<style>
+  .footer { background: #071A2F; color: #CBD5E1; padding: 40px 0 28px; font-size: 0.9rem; line-height: 1.6; }
+  .f-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .f-badge { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #1D4ED8, #38BDF8); color: #fff; font-weight: 800; display: grid; place-items: center; }
+  .f-brand strong { color: #fff; font-size: 1.05rem; display: block; }
+  .f-brand span { color: #60A5FA; font-size: 0.66rem; font-weight: 700; }
+  .f-desc { margin-bottom: 14px; }
+  .f-highlights { display: flex; flex-direction: column; gap: 6px; color: #E2E8F0; font-weight: 600; }
+  hr { border: none; border-top: 1px solid rgba(255,255,255,0.12); margin: 20px 0; }
+  h4 { color: #fff; font-size: 0.9rem; font-weight: 800; margin-bottom: 10px; letter-spacing: 0.4px; }
+  .f-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .f-links a:hover { color: #60A5FA; }
+  .f-contact { margin-bottom: 6px; }
+  .loc-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .loc-tags span { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; }
+  .f-disclaimer { font-size: 0.82rem; color: #94A3B8; margin-top: 8px; }
+  .f-udyam { margin-top: 16px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 12px; border-radius: 10px; text-align: center; font-size: 0.82rem; }
+  .f-udyam strong { color: #F5C542; }
+  .f-copy { text-align: center; font-size: 0.76rem; color: #64748B; margin-top: 14px; }
+</style>

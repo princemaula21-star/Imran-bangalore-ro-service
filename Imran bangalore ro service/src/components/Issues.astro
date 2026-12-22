@@ -1,0 +1,38 @@
+---
+import { SITE } from '../config';
+const issues = [
+  "RO purifier not turning on, dead display, or power failure",
+  "Error codes & continuous beeping (E1, E2, F1, F3, etc.)",
+  "Water leaking from housing, filter bowl, or tubing connections",
+  "Low water flow, slow purification, or storage tank not filling",
+  "High TDS, bad taste, or smell in filtered drinking water",
+  "RO booster pump noisy, weak pressure, or UV lamp failure"
+];
+---
+<section class="section-pad" id="issues">
+  <div class="container" style="max-width:720px;">
+    <h2 class="section-title">Common Water Purifier Issues We Fix</h2>
+    <p class="section-sub">Is your purifier giving low flow, unusual noise, error beeps, or bad taste? Our doorstep technicians carry diagnostic tools and compatible spares for fast same-day repair.</p>
+    <div style="text-align:center;margin-bottom:24px;">
+      <a href={`tel:${SITE.phone}`} class="btn-primary">📞 Call Technician Now</a>
+    </div>
+    <div class="issue-list">
+      {issues.map(item => (
+        <div class="card issue-card">
+          <div class="warn">!</div>
+          <div>
+            <strong>{item}</strong>
+            <p>✓ Fixed in 45–60 mins</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .issue-list { display: flex; flex-direction: column; gap: 12px; }
+  .issue-card { padding: 16px; display: flex; gap: 14px; align-items: flex-start; }
+  .warn { width: 36px; height: 36px; border-radius: 50%; background: #FEE2E2; color: #DC2626; display: grid; place-items: center; font-weight: 800; flex-shrink: 0; }
+  .issue-card strong { font-size: 0.96rem; color: var(--navy-900); line-height: 1.4; display: block; }
+  .issue-card p { color: var(--emerald-600); font-weight: 700; font-size: 0.86rem; margin-top: 6px; }
+</style>

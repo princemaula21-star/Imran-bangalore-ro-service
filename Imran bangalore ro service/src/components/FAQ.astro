@@ -1,0 +1,45 @@
+---
+const faqs = [
+  {
+    q: "Do you provide doorstep RO water purifier repair in Bangalore within 60–90 minutes?",
+    a: "Yes. Our technicians are strategically placed across Bangalore (Whitefield, Koramangala, HSR, Indiranagar, Electronic City, etc.) to reach your doorstep in 60–90 minutes."
+  },
+  {
+    q: "Which water purifier brands and models do you service?",
+    a: "We service all major RO, UV, UF, and alkaline water purifier models from leading brands as an independent multi-brand service provider."
+  },
+  {
+    q: "What is the visit/checking charge, and are there any hidden costs?",
+    a: "We provide a clear estimate before starting any repair. Visit/checking charges and spare part costs are explained upfront with no hidden fees."
+  },
+  {
+    q: "Do you use genuine spare parts, and do parts come with a warranty?",
+    a: "Yes, we use genuine compatible OEM-grade spares and provide a 30-day labor warranty on repairs. Part warranty depends on the manufacturer."
+  },
+  {
+    q: "How often should RO filters and membrane be replaced?",
+    a: "Sediment and carbon filters are typically replaced every 6–9 months, while the RO membrane usually lasts 18–24 months depending on your water TDS and usage."
+  }
+];
+---
+<section class="section-pad" id="faq">
+  <div class="container" style="max-width:720px;">
+    <h2 class="section-title">RO Water Purifier Service FAQs</h2>
+    <p class="section-sub">Frequently asked questions regarding doorstep repair visits, warranties, spare parts, AMC, and pricing in Bangalore.</p>
+    <div class="faq-list">
+      {faqs.map((f, i) => (
+        <details class="card faq-item" open={i === 0}>
+          <summary>{f.q} <span>⌄</span></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .faq-list { display: flex; flex-direction: column; gap: 12px; }
+  .faq-item { padding: 16px; }
+  .faq-item summary { font-weight: 800; font-size: 0.95rem; color: var(--navy-900); cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item p { margin-top: 12px; font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; border-top: 1px solid var(--border-soft); padding-top: 12px; }
+</style>

@@ -1,0 +1,33 @@
+---
+const points = [
+  { title: 'Specialized Water Purifier Technicians', desc: 'Trained on RO, UV, UF & alkaline purifier systems across Bangalore with practical field experience.' },
+  { title: '60–90 Minute Doorstep Response', desc: 'Rapid technician arrival across Bangalore — Whitefield, Electronic City, HSR, Indiranagar & more.' },
+  { title: '100% Genuine Compatible Spare Parts', desc: 'OEM-grade RO membranes, booster pumps, UV lamps, SMPS/PCB & filter bowls with proper invoice.' },
+  { title: 'Transparent Fixed Pricing — No Hidden Charges', desc: 'Clear estimate before work starts with complete part cost upfront.' },
+  { title: '30-Day Service Warranty on Repairs', desc: 'Reliable post-service support and peace of mind on every doorstep visit.' }
+];
+---
+<section class="section-pad">
+  <div class="container" style="max-width:720px;">
+    <h2 class="section-title">Why Choose 24x7 Bangalore RO Service?</h2>
+    <p class="section-sub">Experienced doorstep RO water purifier repair, installation & maintenance serving Bangalore homes.</p>
+    <div class="why-list">
+      {points.map(p => (
+        <div class="card why-card">
+          <div class="tick">✓</div>
+          <div>
+            <strong>{p.title}</strong>
+            <p>{p.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .why-list { display: flex; flex-direction: column; gap: 12px; }
+  .why-card { padding: 16px; display: flex; gap: 14px; align-items: flex-start; }
+  .tick { width: 32px; height: 32px; border-radius: 8px; background: var(--emerald-50); color: var(--emerald-600); display: grid; place-items: center; font-weight: 800; flex-shrink: 0; }
+  .why-card strong { font-size: 0.98rem; color: var(--navy-900); display: block; }
+  .why-card p { font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; line-height: 1.5; }
+</style>

@@ -1,0 +1,126 @@
+---
+import { SITE } from '../config';
+
+interface Props {
+  brand?: string;
+}
+const { brand = '' } = Astro.props;
+---
+<section class="form-section" id="book">
+  <div class="container" style="max-width:680px;">
+    <div class="card form-card">
+      <h2>{brand ? `Book ${brand} Service` : 'Book Water Purifier Service'}</h2>
+
+      <div class="badges-row">
+        <span class="safe-badge">🛡️ 100% Safe & Secure</span>
+      </div>
+      <div class="visit-row">
+        <span>Technician visit in</span>
+        <strong class="visit-pill">60–90 mins</strong>
+      </div>
+
+      <form id="roForm">
+        <input type="hidden" name="access_key" value={SITE.web3formsKey} />
+        <input type="hidden" name="subject" value={brand ? `New ${brand} Service Booking - 24x7 Bangalore RO Service` : 'New RO Service Booking - 24x7 Bangalore RO Service'} />
+        <input type="hidden" name="brand" value={brand || 'General / Multi-Brand'} />
+
+        <div class="input-box">
+          <span class="in-icon">👤</span>
+          <input type="text" name="name" placeholder="Full Name (e.g. Rahul Sharma)" required />
+        </div>
+
+        <div class="input-box">
+          <span class="in-icon">📞</span>
+          <input type="tel" name="phone" placeholder="10-Digit Mobile Number" pattern="[0-9]{10}" maxlength="10" required />
+        </div>
+
+        <div class="input-box">
+          <span class="in-icon">📍</span>
+          <input type="text" name="pincode" placeholder="Pincode (e.g. 560001)" pattern="[0-9]{6}" maxlength="6" required />
+        </div>
+
+        <div class="input-box select-box">
+          <span class="in-icon">🔧</span>
+          <select name="service" required>
+            <option value="">Select Water Purifier Service</option>
+            <option value="Water Purifier Repair">Water Purifier Repair</option>
+            <option value="Water Purifier AMC Service">Water Purifier AMC Service</option>
+            <option value="Water Purifier Installation">Water Purifier Installation</option>
+            <option value="Water Purifier Maintenance Service">Water Purifier Maintenance Service</option>
+            <option value="Filter / Membrane Replacement">Filter / Membrane Replacement</option>
+          </select>
+        </div>
+
+        <div class="input-box textarea-box">
+          <span class="in-icon">🏠</span>
+          <textarea name="address" rows="2" placeholder="Full Address / Locality (e.g. Whitefield, Bangalore)" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-accent" style="width:100%;">Book Technician Now</button>
+      </form>
+      <p id="formMsg" style="text-align:center;margin-top:12px;font-weight:700;font-size:0.92rem;"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .form-section { padding: 14px 0 28px; }
+  .form-card { padding: 22px 16px; border-radius: 20px; }
+  .form-card h2 {
+    font-size: clamp(1.05rem, 4.2vw, 1.4rem);
+    font-weight: 800;
+    color: var(--navy-900);
+    text-align: left;
+    margin-bottom: 10px;
+    line-height: 1.25;
+    white-space: normal;
+  }
+  .badges-row { margin-bottom: 10px; }
+  .safe-badge { display: inline-block; background: #F1F5F9; color: var(--navy-900); font-size: 0.84rem; font-weight: 700; padding: 7px 14px; border-radius: 999px; }
+  .visit-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; font-size: 0.92rem; color: var(--text-muted); font-weight: 600; }
+  .visit-pill { background: var(--emerald-50); color: var(--emerald-600); padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 800; }
+
+  form { display: flex; flex-direction: column; gap: 12px; }
+  .input-box { display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--border-soft); border-radius: 14px; padding: 0 14px; background: #fff; }
+  .input-box:focus-within { border-color: #1E40AF; }
+  .in-icon { font-size: 1rem; opacity: 0.75; }
+  .input-box input, .input-box select, .input-box textarea { width: 100%; border: none; outline: none; padding: 13px 0; font-size: 0.95rem; font-family: inherit; background: transparent; color: var(--text-main); }
+  .textarea-box { align-items: flex-start; padding-top: 8px; }
+  .textarea-box textarea { resize: none; }
+  .select-box select { cursor: pointer; }
+</style>
+
+<script>
+  const form = document.getElementById('roForm') as HTMLFormElement;
+  const msg = document.getElementById('formMsg');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (msg) { msg.textContent = 'Submitting your request...'; msg.style.color = '#0F172A'; }
+
+    const fd = new FormData(form);
+    const bookingId = 'RO' + Date.now().toString().slice(-6) + Math.floor(10 + Math.random() * 89);
+    fd.append('booking_id', '#' + bookingId);
+
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      body: fd
+    });
+    const result = await res.json();
+
+    if (result.success) {
+      sessionStorage.setItem('roBooking', JSON.stringify({
+        bookingId: '#' + bookingId,
+        name: fd.get('name'),
+        phone: fd.get('phone'),
+        pincode: fd.get('pincode'),
+        service: fd.get('service'),
+        address: fd.get('address'),
+        brand: fd.get('brand')
+      }));
+      window.location.href = '/thank-you';
+    } else {
+      if (msg) { msg.textContent = '❌ Something went wrong. Please call 080 5060 5180 directly.'; msg.style.color = '#DC2626'; }
+    }
+  });
+</script>

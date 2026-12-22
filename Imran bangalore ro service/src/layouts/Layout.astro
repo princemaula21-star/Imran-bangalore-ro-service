@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+import { SITE } from '../config';
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": SITE.name,
+  "description": description,
+  "telephone": SITE.phone,
+  "url": SITE.domain,
+  "areaServed": "Bangalore, Karnataka",
+  "address": { "@type": "PostalAddress", "addressLocality": "Bangalore", "addressRegion": "Karnataka", "addressCountry": "IN" },
+  "openingHours": "Mo-Su 08:00-21:00"
+});
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="RO service Bangalore, water purifier repair Bangalore, RO filter replacement, doorstep water purifier service, RO AMC Bangalore, bookroservices" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={SITE.domain} />
+    <script type="application/ld+json" set:html={schema} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
